@@ -319,10 +319,11 @@
     try {
       updateClock();
       var diagnostic = document.getElementById("diagnostic");
+      diagnostic.style.display = "block";
       if (timeTarget.childNodes.length > 0 && weekdayTarget.childNodes.length > 0 && dateTarget.childNodes.length > 0) {
-        diagnostic.style.display = "none";
+        diagnostic.innerHTML = "LED CLOCK TEST: PAGE AND JAVASCRIPT LOADED — clock elements were created.";
       } else {
-        diagnostic.innerHTML = "LED CLOCK: Script ran, but did not build the display.";
+        diagnostic.innerHTML = "LED CLOCK TEST: PAGE LOADED — JavaScript did not create all clock elements.";
       }
       window.setInterval(updateClock, 1000);
     } catch (error) {
