@@ -84,18 +84,8 @@
       height: auto;
       overflow: visible;
     }
-    .segment {
-      fill: #3a0808;
-      opacity: .46;
-      -webkit-filter: drop-shadow(0 0 2px rgba(255,0,0,.12));
-      filter: drop-shadow(0 0 2px rgba(255,0,0,.12));
-    }
-    .segment.on {
-      fill: #ff2424;
-      opacity: 1;
-      -webkit-filter: drop-shadow(0 0 2px rgba(255,20,20,.95)) drop-shadow(0 0 7px rgba(255,0,0,.38)) drop-shadow(0 0 17px rgba(255,0,0,.18));
-      filter: drop-shadow(0 0 2px rgba(255,20,20,.95)) drop-shadow(0 0 7px rgba(255,0,0,.38)) drop-shadow(0 0 17px rgba(255,0,0,.18));
-    }
+    .segment { stroke: none; }
+    .segment.on { stroke: none; }
     .colon {
       display: block;
       -webkit-box-flex: 0;
@@ -233,9 +223,12 @@
       var active = glyphs[character] || "";
       var i;
       for (i = 0; i < segmentNames.length; i++) {
+        var isOn = active.indexOf(segmentNames[i]) !== -1;
         svg.appendChild(svgElement("polygon", {
           points: segmentPoints[i],
-          "class": active.indexOf(segmentNames[i]) !== -1 ? "segment on" : "segment"
+          "class": isOn ? "segment on" : "segment",
+          fill: isOn ? "#ff2424" : "#3a0808",
+          opacity: isOn ? "1" : "0.46"
         }));
       }
       return svg;
