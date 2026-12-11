@@ -1,0 +1,7 @@
+CACHE MANIFEST
+# Red LED Clock cache v1
+CACHE:
+index.html
+clock.appcache
+NETWORK:
+*
