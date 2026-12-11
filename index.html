@@ -2,152 +2,173 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#000000">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Red LED Clock">
-  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#000000">
   <title>Red LED Clock</title>
-  <link rel="manifest" href="manifest.webmanifest">
   <style>
-    :root {
-      color-scheme: dark;
-      --led: #ff1717;
-      --led-core: #ff2424;
-      --led-dim: #3a0808;
-      --glow: rgba(255, 0, 0, .38);
-      --glow-soft: rgba(255, 0, 0, .18);
-    }
-
     * { box-sizing: border-box; }
-
     html, body {
       width: 100%;
       height: 100%;
       margin: 0;
+      padding: 0;
       overflow: hidden;
       background: #000;
     }
-
     body {
-      color: var(--led);
+      color: #ff2424;
       font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
       -webkit-user-select: none;
       user-select: none;
       -webkit-tap-highlight-color: transparent;
     }
-
     #clock-face {
-      position: relative;
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      display: -webkit-box;
+      display: -webkit-flex;
       display: flex;
-      width: 100%;
-      height: 100%;
-      min-height: 100%;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
       align-items: center;
+      -webkit-box-pack: center;
+      -webkit-justify-content: center;
       justify-content: center;
+      -webkit-box-orient: vertical;
+      -webkit-box-direction: normal;
+      -webkit-flex-direction: column;
       flex-direction: column;
-      padding:
-        max(env(safe-area-inset-top), 12px)
-        max(env(safe-area-inset-right), 18px)
-        max(env(safe-area-inset-bottom), 12px)
-        max(env(safe-area-inset-left), 18px);
+      padding: 12px 18px;
       background: #000;
     }
-
     .display {
-      width: min(86vw, 1180px);
+      width: 86%;
+      max-width: 1180px;
+      display: -webkit-box;
+      display: -webkit-flex;
       display: flex;
+      -webkit-box-orient: vertical;
+      -webkit-box-direction: normal;
+      -webkit-flex-direction: column;
       flex-direction: column;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
       align-items: center;
+      -webkit-transform: translateY(-1.5vh);
       transform: translateY(-1.5vh);
     }
-
     .time-row {
       width: 100%;
+      display: -webkit-box;
+      display: -webkit-flex;
       display: flex;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
       align-items: center;
-      gap: clamp(7px, 1.1vw, 17px);
     }
-
-    .digit {
+    .digit, .time-spacer {
       display: block;
-      flex: 1 1 0;
+      -webkit-box-flex: 1;
+      -webkit-flex: 1 1 0%;
+      flex: 1 1 0%;
       min-width: 0;
-      width: 100%;
+      width: 0;
+    }
+    .digit {
       height: auto;
       overflow: visible;
     }
-
-    .time-row > span {
-      flex: 1 1 0;
-      min-width: 0;
-    }
-
     .segment {
-      fill: var(--led-dim);
+      fill: #3a0808;
       opacity: .46;
-      filter: drop-shadow(0 0 2px rgba(255, 0, 0, .12));
+      -webkit-filter: drop-shadow(0 0 2px rgba(255,0,0,.12));
+      filter: drop-shadow(0 0 2px rgba(255,0,0,.12));
     }
-
     .segment.on {
-      fill: var(--led-core);
+      fill: #ff2424;
       opacity: 1;
-      filter:
-        drop-shadow(0 0 2px rgba(255, 20, 20, .95))
-        drop-shadow(0 0 7px var(--glow))
-        drop-shadow(0 0 17px var(--glow-soft));
+      -webkit-filter: drop-shadow(0 0 2px rgba(255,20,20,.95)) drop-shadow(0 0 7px rgba(255,0,0,.38)) drop-shadow(0 0 17px rgba(255,0,0,.18));
+      filter: drop-shadow(0 0 2px rgba(255,20,20,.95)) drop-shadow(0 0 7px rgba(255,0,0,.38)) drop-shadow(0 0 17px rgba(255,0,0,.18));
     }
-
     .colon {
+      display: block;
+      -webkit-box-flex: 0;
+      -webkit-flex: 0 0 5.5%;
       flex: 0 0 5.5%;
-      min-width: 0;
       width: 5.5%;
       height: auto;
       overflow: visible;
+      -webkit-animation: colon-breathe 1.2s ease-in-out infinite alternate;
+      animation: colon-breathe 1.2s ease-in-out infinite alternate;
     }
-
     .colon circle {
-      fill: var(--led-core);
-      filter:
-        drop-shadow(0 0 3px rgba(255, 20, 20, .95))
-        drop-shadow(0 0 9px var(--glow));
+      fill: #ff2424;
+      -webkit-filter: drop-shadow(0 0 3px rgba(255,20,20,.95)) drop-shadow(0 0 9px rgba(255,0,0,.38));
+      filter: drop-shadow(0 0 3px rgba(255,20,20,.95)) drop-shadow(0 0 9px rgba(255,0,0,.38));
     }
-
+    @-webkit-keyframes colon-breathe {
+      from { opacity: .86; }
+      to { opacity: 1; }
+    }
+    @keyframes colon-breathe {
+      from { opacity: .86; }
+      to { opacity: 1; }
+    }
     .date-row {
+      display: -webkit-box;
+      display: -webkit-flex;
       display: flex;
+      -webkit-box-align: center;
+      -webkit-align-items: center;
       align-items: center;
+      -webkit-box-pack: center;
+      -webkit-justify-content: center;
       justify-content: center;
-      gap: clamp(24px, 7vw, 100px);
-      margin-top: clamp(10px, 2vh, 24px);
+      margin-top: 16px;
       white-space: nowrap;
     }
-
+    #weekday { margin-right: 7vw; }
     .date-word {
       display: block;
-      height: clamp(24px, 6.5vh, 62px);
+      height: 6.5vh;
+      max-height: 62px;
+      min-height: 24px;
       width: auto;
       overflow: visible;
     }
-
-    @media (orientation: portrait) {
-      .display { width: min(91vw, 760px); transform: translateY(-1vh); }
-      .time-row { gap: clamp(4px, 1vw, 10px); }
-      .date-row { gap: clamp(12px, 4vw, 36px); margin-top: 2vh; }
-      .date-word { height: clamp(18px, 3.6vw, 34px); }
+    @media screen and (orientation: portrait) {
+      .display {
+        width: 91%;
+        max-width: 760px;
+        -webkit-transform: translateY(-1vh);
+        transform: translateY(-1vh);
+      }
+      #weekday { margin-right: 4vw; }
+      .date-row { margin-top: 2vh; }
+      .date-word {
+        height: 3.6vw;
+        max-height: 34px;
+        min-height: 18px;
+      }
     }
-
-    @media (max-height: 480px) {
-      .display { width: min(78vw, 920px); transform: translateY(-1vh); }
+    @media screen and (max-height: 480px) {
+      .display {
+        width: 78%;
+        max-width: 920px;
+        -webkit-transform: translateY(-1vh);
+        transform: translateY(-1vh);
+      }
       .date-row { margin-top: 1.5vh; }
-      .date-word { height: min(5.4vh, 34px); }
-    }
-
-    @media (prefers-reduced-motion: no-preference) {
-      .colon { animation: colon-breathe 1.2s ease-in-out infinite alternate; }
-      @keyframes colon-breathe {
-        from { opacity: .86; }
-        to { opacity: 1; }
+      .date-word {
+        height: 5.4vh;
+        max-height: 34px;
+        min-height: 18px;
       }
     }
   </style>
@@ -162,147 +183,141 @@
       </div>
     </section>
   </main>
+  <script type="text/javascript">
+  (function () {
+    var NS = "http://www.w3.org/2000/svg";
+    var segmentNames = ["a", "b", "c", "d", "e", "f", "g"];
+    var segmentPoints = [
+      "16,8 84,8 74,18 26,18",
+      "86,17 94,25 94,77 84,86 77,78 77,25",
+      "84,94 94,103 94,155 86,163 77,155 77,102",
+      "26,162 74,162 84,172 16,172",
+      "14,94 23,102 23,155 14,163 6,155 6,103",
+      "14,17 23,25 23,78 14,86 6,77 6,25",
+      "24,85 76,85 84,93 76,101 24,101 16,93"
+    ];
+    var glyphs = {
+      "0":"abcdef", "1":"bc", "2":"abged", "3":"abgcd",
+      "4":"fgbc", "5":"afgcd", "6":"afgecd", "7":"abc",
+      "8":"abcdefg", "9":"abfgcd",
+      "A":"abcefg", "B":"fgecd", "C":"afed", "D":"bcdeg",
+      "E":"afged", "F":"afge", "G":"afedc", "H":"fgebc",
+      "I":"bc", "J":"bcde", "K":"fgec", "L":"fed",
+      "M":"abcef", "N":"gec", "O":"abcdef", "P":"abfge",
+      "Q":"abfgcd", "R":"ge", "S":"afgcd", "T":"fged",
+      "U":"fedcb", "V":"fedc", "W":"fedcb", "X":"fgebc",
+      "Y":"fgbcd", "Z":"abged"
+    };
+    var weekdays = ["SUNDAY","MONDAY","TUESDAY","WEDNESDAY","THURSDAY","FRIDAY","SATURDAY"];
+    var months = ["JANUARY","FEBRUARY","MARCH","APRIL","MAY","JUNE","JULY","AUGUST","SEPTEMBER","OCTOBER","NOVEMBER","DECEMBER"];
 
-  <script>
-    (() => {
-      const NS = "http://www.w3.org/2000/svg";
-      const segmentShapes = {
-        a: "16,8 84,8 74,18 26,18",
-        b: "86,17 94,25 94,77 84,86 77,78 77,25",
-        c: "84,94 94,103 94,155 86,163 77,155 77,102",
-        d: "26,162 74,162 84,172 16,172",
-        e: "14,94 23,102 23,155 14,163 6,155 6,103",
-        f: "14,17 23,25 23,78 14,86 6,77 6,25",
-        g: "24,85 76,85 84,93 76,101 24,101 16,93"
-      };
-
-      // Seven-segment approximations for letters keep the same LED character style.
-      const glyphs = {
-        "0": "abcdef", "1": "bc", "2": "abged", "3": "abgcd",
-        "4": "fgbc", "5": "afgcd", "6": "afgecd", "7": "abc",
-        "8": "abcdefg", "9": "abfgcd",
-        "A": "abcefg", "B": "fgecd", "C": "afed", "D": "b c d e g".replaceAll(" ", ""),
-        "E": "afged", "F": "afge", "G": "afedc", "H": "fgebc",
-        "I": "bc", "J": "bcde", "K": "fgec", "L": "fed",
-        "M": "abcef", "N": "gec", "O": "abcdef", "P": "abfge",
-        "Q": "abfgcd", "R": "ge", "S": "afgcd", "T": "fged",
-        "U": "f e d c b".replaceAll(" ", ""), "V": "fedc",
-        "W": "f e d c b".replaceAll(" ", ""), "X": "fgebc",
-        "Y": "f g b c d", "Z": "abged"
-      };
-
-      function svgElement(name, attrs = {}) {
-        const el = document.createElementNS(NS, name);
-        Object.entries(attrs).forEach(([key, value]) => el.setAttribute(key, value));
-        return el;
+    function svgElement(name, attrs) {
+      var el = document.createElementNS(NS, name);
+      var key;
+      for (key in attrs) {
+        if (attrs.hasOwnProperty(key)) el.setAttribute(key, attrs[key]);
       }
-
-      function makeGlyph(character, className = "digit") {
-        const svg = svgElement("svg", {
-          viewBox: "0 0 100 180",
-          class: className,
-          role: "img",
-          "aria-hidden": "true"
-        });
-        const active = glyphs[character] || "";
-        Object.entries(segmentShapes).forEach(([name, points]) => {
-          const polygon = svgElement("polygon", {
-            points,
-            class: active.includes(name) ? "segment on" : "segment"
-          });
-          svg.appendChild(polygon);
-        });
-        return svg;
+      return el;
+    }
+    function clearElement(el) {
+      while (el.firstChild) el.removeChild(el.firstChild);
+    }
+    function makeGlyph(character, className) {
+      var svg = svgElement("svg", {
+        viewBox: "0 0 100 180",
+        "class": className || "digit",
+        role: "img",
+        "aria-hidden": "true"
+      });
+      var active = glyphs[character] || "";
+      var i;
+      for (i = 0; i < segmentNames.length; i++) {
+        svg.appendChild(svgElement("polygon", {
+          points: segmentPoints[i],
+          "class": active.indexOf(segmentNames[i]) !== -1 ? "segment on" : "segment"
+        }));
       }
-
-      function makeColon() {
-        const svg = svgElement("svg", {
-          viewBox: "0 0 34 180",
-          class: "colon",
-          "aria-hidden": "true"
-        });
-        svg.appendChild(svgElement("circle", { cx: "17", cy: "62", r: "8" }));
-        svg.appendChild(svgElement("circle", { cx: "17", cy: "118", r: "8" }));
-        return svg;
+      return svg;
+    }
+    function makeColon() {
+      var svg = svgElement("svg", {
+        viewBox: "0 0 34 180",
+        "class": "colon",
+        "aria-hidden": "true"
+      });
+      svg.appendChild(svgElement("circle", { cx:"17", cy:"62", r:"8" }));
+      svg.appendChild(svgElement("circle", { cx:"17", cy:"118", r:"8" }));
+      return svg;
+    }
+    function renderWord(target, word) {
+      clearElement(target);
+      var width = word.length * 100 + Math.max(0, word.length - 1) * 12;
+      var wrapper = svgElement("svg", {
+        viewBox: "0 0 " + width + " 180",
+        "class": "date-word",
+        role: "img",
+        "aria-label": word
+      });
+      var i, glyph;
+      for (i = 0; i < word.length; i++) {
+        glyph = makeGlyph(word.charAt(i), "date-glyph");
+        glyph.setAttribute("x", i * 112);
+        glyph.setAttribute("y", "0");
+        glyph.setAttribute("width", "100");
+        glyph.setAttribute("height", "180");
+        wrapper.appendChild(glyph);
       }
+      target.appendChild(wrapper);
+    }
 
-      function renderWord(target, word) {
-        target.replaceChildren();
-        const chars = [...word];
-        const width = chars.length * 100 + Math.max(0, chars.length - 1) * 12;
-        const wrapper = svgElement("svg", {
-          viewBox: `0 0 ${width} 180`,
-          class: "date-word",
-          role: "img",
-          "aria-label": word
-        });
-        chars.forEach((character, index) => {
-          const glyph = makeGlyph(character);
-          glyph.setAttribute("x", index * 112);
-          glyph.setAttribute("y", "0");
-          glyph.setAttribute("width", "100");
-          glyph.setAttribute("height", "180");
-          wrapper.appendChild(glyph);
-        });
-        target.appendChild(wrapper);
-      }
+    var timeTarget = document.getElementById("time");
+    var weekdayTarget = document.getElementById("weekday");
+    var dateTarget = document.getElementById("calendar-date");
+    var lastTime = "";
+    var lastWeekday = "";
+    var lastDate = "";
 
-      const timeTarget = document.getElementById("time");
-      const weekdayTarget = document.getElementById("weekday");
-      const dateTarget = document.getElementById("calendar-date");
-      let lastMinute = "";
+    function updateClock() {
+      var now = new Date();
+      var hour = now.getHours() % 12;
+      if (hour === 0) hour = 12;
+      var minute = String(now.getMinutes());
+      if (minute.length < 2) minute = "0" + minute;
+      var timeText = String(hour) + ":" + minute;
 
-      function updateClock() {
-        const now = new Date();
-        let hour = now.getHours() % 12;
-        if (hour === 0) hour = 12;
-        const minute = String(now.getMinutes()).padStart(2, "0");
-        const timeText = `${hour}:${minute}`;
-
-        if (timeText !== lastMinute) {
-          timeTarget.replaceChildren();
-
-          // Keep the five grid positions balanced when the 12-hour clock
-          // displays a single-digit hour (for example, 4:27).
-          if (hour < 10) {
-            const spacer = document.createElement("span");
-            spacer.setAttribute("aria-hidden", "true");
-            timeTarget.appendChild(spacer);
-          }
-
-          [...timeText].forEach(character => {
-            if (character === ":") timeTarget.appendChild(makeColon());
-            else timeTarget.appendChild(makeGlyph(character));
-          });
-          lastMinute = timeText;
+      if (timeText !== lastTime) {
+        clearElement(timeTarget);
+        if (hour < 10) {
+          var spacer = document.createElement("span");
+          spacer.className = "time-spacer";
+          spacer.setAttribute("aria-hidden", "true");
+          timeTarget.appendChild(spacer);
         }
-
-        const weekday = new Intl.DateTimeFormat("en", { weekday: "long" })
-          .format(now).toUpperCase();
-        const month = new Intl.DateTimeFormat("en", { month: "long" })
-          .format(now).toUpperCase();
-        const day = now.getDate();
-
-        if (weekdayTarget.dataset.value !== weekday) {
-          renderWord(weekdayTarget, weekday);
-          weekdayTarget.dataset.value = weekday;
+        var i, character;
+        for (i = 0; i < timeText.length; i++) {
+          character = timeText.charAt(i);
+          if (character === ":") timeTarget.appendChild(makeColon());
+          else timeTarget.appendChild(makeGlyph(character, "digit"));
         }
-        const dateText = `${month} ${day}`;
-        if (dateTarget.dataset.value !== dateText) {
-          renderWord(dateTarget, dateText);
-          dateTarget.dataset.value = dateText;
-        }
+        lastTime = timeText;
       }
 
-      updateClock();
-      setInterval(updateClock, 1000);
+      var weekday = weekdays[now.getDay()];
+      var dateText = months[now.getMonth()] + " " + now.getDate();
 
-      if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
-        window.addEventListener("load", () => {
-          navigator.serviceWorker.register("./sw.js").catch(() => {});
-        });
+      if (weekday !== lastWeekday) {
+        renderWord(weekdayTarget, weekday);
+        lastWeekday = weekday;
       }
-    })();
+      if (dateText !== lastDate) {
+        renderWord(dateTarget, dateText);
+        lastDate = dateText;
+      }
+    }
+
+    updateClock();
+    window.setInterval(updateClock, 1000);
+  }());
   </script>
 </body>
 </html>
