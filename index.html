@@ -253,6 +253,15 @@
 
         if (timeText !== lastMinute) {
           timeTarget.replaceChildren();
+
+          // Keep the five grid positions balanced when the 12-hour clock
+          // displays a single-digit hour (for example, 4:27).
+          if (hour < 10) {
+            const spacer = document.createElement("span");
+            spacer.setAttribute("aria-hidden", "true");
+            timeTarget.appendChild(spacer);
+          }
+
           [...timeText].forEach(character => {
             if (character === ":") timeTarget.appendChild(makeColon());
             else timeTarget.appendChild(makeGlyph(character));
