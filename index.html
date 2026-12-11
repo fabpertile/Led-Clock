@@ -85,7 +85,11 @@
       overflow: visible;
     }
     .segment { stroke: none; }
-    .segment.on { stroke: none; }
+    .segment.on {
+      stroke: none;
+      -webkit-filter: drop-shadow(0 0 3px rgba(255, 20, 20, .65));
+      filter: drop-shadow(0 0 3px rgba(255, 20, 20, .65));
+    }
     .colon {
       display: block;
       -webkit-box-flex: 0;
