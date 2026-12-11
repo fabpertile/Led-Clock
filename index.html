@@ -321,7 +321,17 @@
       var diagnostic = document.getElementById("diagnostic");
       diagnostic.style.display = "block";
       if (timeTarget.childNodes.length > 0 && weekdayTarget.childNodes.length > 0 && dateTarget.childNodes.length > 0) {
-        diagnostic.innerHTML = "LED CLOCK TEST: PAGE AND JAVASCRIPT LOADED — clock elements were created.";
+        var firstSvg = timeTarget.getElementsByTagName("svg")[0];
+        var firstPolygon = firstSvg ? firstSvg.getElementsByTagName("polygon")[0] : null;
+        var rowRect = timeTarget.getBoundingClientRect();
+        var svgRect = firstSvg ? firstSvg.getBoundingClientRect() : null;
+        var polyRect = firstPolygon ? firstPolygon.getBoundingClientRect() : null;
+        var fillValue = firstPolygon ? window.getComputedStyle(firstPolygon).fill : "none";
+        diagnostic.innerHTML = "LED CLOCK DIAGNOSTIC<br>JavaScript: RUNNING<br>Time row: " +
+          Math.round(rowRect.width) + " x " + Math.round(rowRect.height) +
+          "<br>First digit SVG: " + (svgRect ? Math.round(svgRect.width) + " x " + Math.round(svgRect.height) : "MISSING") +
+          "<br>First segment: " + (polyRect ? Math.round(polyRect.width) + " x " + Math.round(polyRect.height) : "MISSING") +
+          "<br>Segment fill: " + fillValue;
       } else {
         diagnostic.innerHTML = "LED CLOCK TEST: PAGE LOADED — JavaScript did not create all clock elements.";
       }
