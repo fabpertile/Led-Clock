@@ -1,0 +1,11 @@
+{
+  "name": "Red LED Clock",
+  "short_name": "LED Clock",
+  "description": "A full-screen red seven-segment digital clock.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#000000",
+  "theme_color": "#000000"
+}
