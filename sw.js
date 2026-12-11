@@ -1,4 +1,4 @@
-const CACHE_NAME = "red-led-clock-v1";
+const CACHE_NAME = "red-led-clock-v2";
 const FILES_TO_CACHE = [
   "./",
   "./index.html",
