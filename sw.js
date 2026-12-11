@@ -1,35 +1,16 @@
-const CACHE_NAME = "red-led-clock-v2";
-const FILES_TO_CACHE = [
-  "./",
-  "./index.html",
-  "./manifest.webmanifest"
-];
-
-self.addEventListener("install", event => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then(cache => cache.addAll(FILES_TO_CACHE))
-  );
+// Retire the previous service worker and its cache.
+// iOS 9.3 Safari does not support service workers.
+self.addEventListener("install", function (event) {
   self.skipWaiting();
 });
-
-self.addEventListener("activate", event => {
+self.addEventListener("activate", function (event) {
   event.waitUntil(
-    caches.keys().then(keys =>
-      Promise.all(keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key)))
-    )
-  );
-  self.clients.claim();
-});
-
-self.addEventListener("fetch", event => {
-  if (event.request.method !== "GET") return;
-  event.respondWith(
-    caches.match(event.request).then(cached =>
-      cached || fetch(event.request).then(response => {
-        const copy = response.clone();
-        caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
-        return response;
-      })
-    )
+    caches.keys().then(function (keys) {
+      return Promise.all(keys.map(function (key) {
+        if (key.indexOf("red-led-clock") === 0) return caches.delete(key);
+      }));
+    }).then(function () {
+      return self.registration.unregister();
+    })
   );
 });
