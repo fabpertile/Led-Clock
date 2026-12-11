@@ -244,21 +244,34 @@
     }
     function renderWord(target, word) {
       clearElement(target);
-      var width = word.length * 100 + Math.max(0, word.length - 1) * 12;
+      var x = 0;
+      var i, character, glyph;
+      for (i = 0; i < word.length; i++) {
+        character = word.charAt(i);
+        if (character === " ") x += 48;
+        else x += 112;
+      }
+      var width = Math.max(100, x - 12);
       var wrapper = svgElement("svg", {
         viewBox: "0 0 " + width + " 180",
         "class": "date-word",
         role: "img",
         "aria-label": word
       });
-      var i, glyph;
+      x = 0;
       for (i = 0; i < word.length; i++) {
-        glyph = makeGlyph(word.charAt(i), "date-glyph");
-        glyph.setAttribute("x", i * 112);
-        glyph.setAttribute("y", "0");
-        glyph.setAttribute("width", "100");
-        glyph.setAttribute("height", "180");
-        wrapper.appendChild(glyph);
+        character = word.charAt(i);
+        if (character === " ") {
+          x += 48;
+        } else {
+          glyph = makeGlyph(character, "date-glyph");
+          glyph.setAttribute("x", x);
+          glyph.setAttribute("y", "0");
+          glyph.setAttribute("width", "100");
+          glyph.setAttribute("height", "180");
+          wrapper.appendChild(glyph);
+          x += 112;
+        }
       }
       target.appendChild(wrapper);
     }
@@ -296,7 +309,7 @@
       }
 
       var weekday = weekdays[now.getDay()];
-      var dateText = months[now.getMonth()] + " " + now.getDate();
+      var dateText = now.getDate() + " " + months[now.getMonth()] + " " + now.getFullYear();
 
       if (weekday !== lastWeekday) {
         renderWord(weekdayTarget, weekday);
