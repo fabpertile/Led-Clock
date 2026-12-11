@@ -322,16 +322,31 @@
       diagnostic.style.display = "block";
       if (timeTarget.childNodes.length > 0 && weekdayTarget.childNodes.length > 0 && dateTarget.childNodes.length > 0) {
         var firstSvg = timeTarget.getElementsByTagName("svg")[0];
-        var firstPolygon = firstSvg ? firstSvg.getElementsByTagName("polygon")[0] : null;
+        var polygons = firstSvg ? firstSvg.getElementsByTagName("polygon") : [];
+        var activePolygon = null;
+        var inactivePolygon = null;
+        var activeCount = 0;
+        var p, polygonClass;
+        for (p = 0; p < polygons.length; p++) {
+          polygonClass = polygons[p].getAttribute("class") || "";
+          if (polygonClass.indexOf("on") !== -1) {
+            activeCount++;
+            if (!activePolygon) activePolygon = polygons[p];
+          } else if (!inactivePolygon) {
+            inactivePolygon = polygons[p];
+          }
+        }
         var rowRect = timeTarget.getBoundingClientRect();
         var svgRect = firstSvg ? firstSvg.getBoundingClientRect() : null;
-        var polyRect = firstPolygon ? firstPolygon.getBoundingClientRect() : null;
-        var fillValue = firstPolygon ? window.getComputedStyle(firstPolygon).fill : "none";
-        diagnostic.innerHTML = "LED CLOCK DIAGNOSTIC<br>JavaScript: RUNNING<br>Time row: " +
+        var activeStyle = activePolygon ? window.getComputedStyle(activePolygon) : null;
+        var inactiveStyle = inactivePolygon ? window.getComputedStyle(inactivePolygon) : null;
+        diagnostic.innerHTML = "LED CLOCK DIAG<br>JavaScript: RUNNING<br>Time row: " +
           Math.round(rowRect.width) + " x " + Math.round(rowRect.height) +
           "<br>First digit SVG: " + (svgRect ? Math.round(svgRect.width) + " x " + Math.round(svgRect.height) : "MISSING") +
-          "<br>First segment: " + (polyRect ? Math.round(polyRect.width) + " x " + Math.round(polyRect.height) : "MISSING") +
-          "<br>Segment fill: " + fillValue;
+          "<br>First digit polygons: " + polygons.length +
+          "<br>Active segments: " + activeCount +
+          "<br>Active fill/opacity: " + (activeStyle ? activeStyle.fill + " / " + activeStyle.opacity : "NONE") +
+          "<br>Inactive fill/opacity: " + (inactiveStyle ? inactiveStyle.fill + " / " + inactiveStyle.opacity : "NONE");
       } else {
         diagnostic.innerHTML = "LED CLOCK TEST: PAGE LOADED — JavaScript did not create all clock elements.";
       }
